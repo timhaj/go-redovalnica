@@ -3,12 +3,12 @@ package redovalnica
 import "fmt"
 
 type Student struct {
-	Ime     string
+	Ime string
 	Priimek string
-	Ocene   []int
+	Ocene []int
 }
 
-// DodajOceno doda oceno študentu
+// Funckija "DodajOceno" doda oceno študentu z vpisno številko podano kot argument, hkrati pa preverja da je ta ocena v pravilnih mejah
 func DodajOceno(studenti map[string]Student, vpisnaStevilka string, ocena int, minOcena, maxOcena int) {
 	if ocena < minOcena || ocena > maxOcena {
 		fmt.Printf("Ocena %d ni veljavna (ocena mora biti med %d in %d).\n", ocena, minOcena, maxOcena)
@@ -25,16 +25,16 @@ func DodajOceno(studenti map[string]Student, vpisnaStevilka string, ocena int, m
 	studenti[vpisnaStevilka] = st
 }
 
-// IzpisVsehOcen izpiše vse ocene
+// Funkcija "IzpisVsehOcen" izpiše podatke o vseh študentu ter o njihovih ocenah
 func IzpisVsehOcen(studenti map[string]Student) {
-	fmt.Println("REDOVALNICA:")
+	fmt.Println("Redovalnica:")
 	for k, st := range studenti {
 		fmt.Printf("%s - %s %s: %v\n", k, st.Ime, st.Priimek, st.Ocene)
 	}
 	fmt.Println()
 }
 
-// IzpisiKoncniUspeh izpiše končni uspeh vseh študentov
+// Funkcija "IzpisiKoncniUspeh" izpiše končni uspeh vseh študentov, ki imajo vsaj toliko ocen, kot znaša parameter "stOcen"
 func IzpisiKoncniUspeh(studenti map[string]Student, stOcen int) {
 	for k, st := range studenti {
 		p := povprecje(studenti, k, stOcen)
@@ -50,7 +50,7 @@ func IzpisiKoncniUspeh(studenti map[string]Student, stOcen int) {
 	fmt.Println()
 }
 
-// povprecje je skrita funkcija, ki izračuna povprečno oceno
+// Funkcija "povprecje" vrne povprečje ocen študenta z vpisno številko, podano kot argument
 func povprecje(studenti map[string]Student, vpisnaStevilka string, stOcen int) float64 {
 	st, obstaja := studenti[vpisnaStevilka]
 	if !obstaja {

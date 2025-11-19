@@ -4,16 +4,16 @@ import (
 	"fmt"
 	"log"
 	"os"
-	"strconv"
+	"context"
 
 	"github.com/urfave/cli/v3"
-	"github.com/username/go-redovalnica/redovalnica"
+	"github.com/timhaj/go-redovalnica/redovalnica"
 )
 
 func main() {
-	app := &cli.App{
+	app := &cli.Command{
 		Name:  "redovalnica",
-		Usage: "Aplikacija za vodenje ocen študentov",
+		Usage: "Redovalnica za ocene študentov",
 		Flags: []cli.Flag{
 			&cli.IntFlag{
 				Name:  "stOcen",
@@ -31,24 +31,22 @@ func main() {
 				Usage: "Največja možna ocena",
 			},
 		},
-		Action: func(c *cli.Context) error {
-			stOcen := c.Int("stOcen")
-			minOcena := c.Int("minOcena")
-			maxOcena := c.Int("maxOcena")
+		Action: func(ctx context.Context, cmd *cli.Command) error {
+			stOcen := cmd.Int("stOcen")
+			minOcena := cmd.Int("minOcena")
+			maxOcena := cmd.Int("maxOcena")
 
 			studenti := make(map[string]redovalnica.Student)
 
-			// dodamo nekaj študentov
-			studenti["63230099"] = redovalnica.Student{"T", "H", []int{10, 9, 8}}
-			studenti["63230244"] = redovalnica.Student{"Ž", "P", []int{6, 7, 5, 8}}
-			studenti["63230003"] = redovalnica.Student{"J", "R", []int{4, 5, 3, 5}}
+			studenti["63230099"] = redovalnica.Student{"Tim", "Hajdinjak", []int{10, 9, 8}}
+			studenti["63230244"] = redovalnica.Student{"Žan", "Petkovšek", []int{6, 7, 5, 8}}
+			studenti["63230003"] = redovalnica.Student{"Jernej", "Rigler", []int{4, 5, 3, 5}}
 
 			redovalnica.IzpisVsehOcen(studenti)
 
-			// dodajanje ocen
 			redovalnica.DodajOceno(studenti, "63230099", 10, minOcena, maxOcena)
-			redovalnica.DodajOceno(studenti, "63230244", 11, minOcena, maxOcena) // neveljavna
-			redovalnica.DodajOceno(studenti, "63421631622412421154", 7, minOcena, maxOcena) // neobstaja
+			redovalnica.DodajOceno(studenti, "63230244", 11, minOcena, maxOcena)
+			redovalnica.DodajOceno(studenti, "63421631622412421154", 7, minOcena, maxOcena)
 
 			redovalnica.DodajOceno(studenti, "63230099", 9, minOcena, maxOcena)
 			redovalnica.DodajOceno(studenti, "63230099", 10, minOcena, maxOcena)
@@ -67,8 +65,7 @@ func main() {
 		},
 	}
 
-	err := app.Run(os.Args)
-	if err != nil {
+	if err := app.Run(context.Background(), os.Args); err != nil {
 		log.Fatal(err)
 	}
 }

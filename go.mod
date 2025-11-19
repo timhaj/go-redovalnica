@@ -1,5 +1,5 @@
 module github.com/timhaj/go-redovalnica
 
-go 1.21
+go 1.22
 
-require github.com/urfave/cli/v3 v3.27.1
+require github.com/urfave/cli/v3 v3.6.1
